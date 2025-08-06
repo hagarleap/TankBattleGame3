@@ -16,7 +16,7 @@ int main(int argc, char* argv[]) {
     }
 
     std::string inputFile = argv[1];
-    GameManager game(MyPlayerFactory{}, MyTankAlgorithmFactory{});
+    GameManager game(std::make_unique<MyPlayerFactory>(), std::make_unique<MyTankAlgorithmFactory>());
     std::cout << "Processing board" << std::endl;
     game.readBoard(inputFile);
 

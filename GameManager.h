@@ -16,9 +16,9 @@
 
 class GameManager {
 public:
-    GameManager(MyPlayerFactory playerFactory,
-                MyTankAlgorithmFactory algoFactory,
-                bool verbose = false);
+    GameManager(std::unique_ptr<PlayerFactory> playerFactory,
+            std::unique_ptr<TankAlgorithmFactory> algoFactory,
+            bool verbose = false);
 
     void run(const std::string& outputFile);
     std::string getResultMessage() const;
@@ -26,8 +26,8 @@ public:
 
 private:
     Board board;
-    MyPlayerFactory playerFactory;
-    MyTankAlgorithmFactory algoFactory;
+    std::unique_ptr<PlayerFactory> playerFactory;
+    std::unique_ptr<TankAlgorithmFactory> algoFactory;
     std::unique_ptr<Player> player1;
     std::unique_ptr<Player> player2;
     std::vector<std::unique_ptr<TankAlgorithm>> tankAlgos1;

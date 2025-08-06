@@ -7,9 +7,9 @@
 #include <regex>
 #include <memory>
 
-GameManager::GameManager(MyPlayerFactory playerFactory,
-                        MyTankAlgorithmFactory algoFactory,
-                        bool verbose): 
+GameManager::GameManager(std::unique_ptr<PlayerFactory> playerFactory,
+                         std::unique_ptr<TankAlgorithmFactory> algoFactory,
+                         bool verbose): 
     board(1, 1),
     playerFactory(std::move(playerFactory)),
     algoFactory(std::move(algoFactory)),
@@ -610,17 +610,17 @@ bool GameManager::readBoard(const std::string& filename) {
 
     // Create players + tank algorithms
     std::cout << "Making Player 1" << std::endl;
-    player1 = playerFactory.create(1, cols, rows, maxSteps, numShells);  // ✅ width, height
+    player1 = playerFactory->create(1, cols, rows, maxSteps, numShells);  // ✅ width, height
     std::cout << "Making Player 2" << std::endl;
-    player2 = playerFactory.create(2, cols, rows, maxSteps, numShells);  // ✅ width, height
+    player2 = playerFactory->create(2, cols, rows, maxSteps, numShells);  // ✅ width, height
 
     tankAlgos1.clear();
     tankAlgos2.clear();
     for (const Tank& tank : player1Tanks) {
-        tankAlgos1.push_back(algoFactory.create(1, tank.getTankId()));
+        tankAlgos1.push_back(algoFactory->create(1, tank.getTankId()));
     }
     for (const Tank& tank : player2Tanks) {
-        tankAlgos2.push_back(algoFactory.create(2, tank.getTankId()));
+        tankAlgos2.push_back(algoFactory->create(2, tank.getTankId()));
     }
 
     return true;
