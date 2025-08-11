@@ -11,7 +11,7 @@ To compile, run:
 make       
 
 To run the game, run:
-./tanks_game <textfile>
+# TODO!!
 
 To clean up after running, run:
 make clean 
