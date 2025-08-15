@@ -20,6 +20,7 @@ public:
 private:
   void run();
 
+  bool inline_ = false;  
   std::vector<std::thread> workers_;
   std::queue<Job> q_;
   std::mutex m_;

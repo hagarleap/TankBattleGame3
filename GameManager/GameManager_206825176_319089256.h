@@ -1,28 +1,32 @@
-#ifndef GAMEMANAGER_H
-#define GAMEMANAGER_H
-
-
-#include "UserCommon/Board.h"
-#include "UserCommon/Tank.h"
-#include "UserCommon/Shell.h"
-#include "common/ActionRequest.h"
-#include "common/Player.h"
-#include "common/TankAlgorithm.h"
-#include "common/GameResult.h"
-#include "common/SatelliteView.h"
+#pragma once
 #include <vector>
 #include <string>
 #include <fstream>
 #include <memory>
-#include "common/AbstractGameManager.h"
+#include <functional>
+#include "UserCommon/Board.h"
+#include "UserCommon/Tank.h"
+#include "UserCommon/Shell.h"
+
+enum class ActionRequest;
+class SatelliteView;
+class BattleInfo;
+class Player;
+class TankAlgorithm;
+struct GameResult;
+
+#include "common/TankAlgorithm.h"
+#include "common/Player.h"         
+#include "common/AbstractGameManager.h" 
+
 
 namespace GameManager_206825176_319089256 {
 
     using namespace UserCommon_206825176_319089256;
 
-    class GameManager_206825176_319089256 : public AbstractGameManager {
+    class MyGameManager_206825176_319089256 : public AbstractGameManager {
     public:
-        explicit GameManager_206825176_319089256(bool verbose = false);
+        MyGameManager_206825176_319089256(bool verbose = false);
 
         GameResult run(
             size_t map_width, size_t map_height,
@@ -50,12 +54,11 @@ namespace GameManager_206825176_319089256 {
         std::vector<Tank> player2Tanks;
         std::vector<Shell> shells;
         bool verbose = false;
-        int stepCounter = 0;
+        size_t stepCounter = 0;
         size_t maxSteps = 1000;
         std::vector<std::string> log;
         bool gameOver = false;
         std::string resultMessage;
-        size_t runLoop(const std::string& outputFile, GameResult& out);  // returns rounds
 
 
         void tick(const std::vector<ActionRequest>& actions1, const std::vector<ActionRequest>& actions2);
@@ -68,7 +71,3 @@ namespace GameManager_206825176_319089256 {
 
     };
 } // namespace GameManager_206825176_319089256
-
-#endif // GAMEMANAGER_H
-
-

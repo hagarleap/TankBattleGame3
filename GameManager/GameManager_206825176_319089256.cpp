@@ -1,15 +1,23 @@
-#include "GameManager_206825176_319089256.h"
-#include "GameSatelliteView.h"
-#include "UserCommon/TimeUtil.h"
-#include "UserCommon/ActionRequestUtils.h"
+#include <memory>
+#include <functional>
 #include <iostream>
 #include <algorithm>
 #include <fstream>
 #include <sstream>
 #include <regex>
-#include <memory>
 
-namespace GameManager_206825176_319089256 {
+
+#include "GameManager_206825176_319089256.h"
+#include "UserCommon/GameSatelliteView.h"
+#include "UserCommon/ActionRequestUtils.h"
+#include "UserCommon/TimeUtil.h"
+#include "common/GameResult.h" 
+#include "common/GameManagerRegistration.h"
+
+using namespace GameManager_206825176_319089256;
+REGISTER_GAME_MANAGER(MyGameManager_206825176_319089256);
+
+MyGameManager_206825176_319089256::MyGameManager_206825176_319089256(bool verbose) : board(1, 1), verbose(verbose) {}
 
 // Helper struct to track tank status for output
 struct TankOutputStatus {
@@ -21,7 +29,7 @@ struct TankOutputStatus {
 
 static bool isDigitTank(char c) { return c >= '0' && c <= '9'; }
 
-void GameManager_206825176_319089256::initFromSatellite(const ::SatelliteView& map, size_t width, size_t height, size_t num_shells) {
+void MyGameManager_206825176_319089256::initFromSatellite(const ::SatelliteView& map, size_t width, size_t height, size_t num_shells) {
     board = Board(width, height);
     player1Tanks.clear();
     player2Tanks.clear();
@@ -62,7 +70,7 @@ void GameManager_206825176_319089256::initFromSatellite(const ::SatelliteView& m
     }
 }
 
-GameResult GameManager_206825176_319089256::run(
+GameResult MyGameManager_206825176_319089256::run(
     size_t map_width, size_t map_height,
     const ::SatelliteView& map,
     std::string map_name,
@@ -72,6 +80,10 @@ GameResult GameManager_206825176_319089256::run(
     ::TankAlgorithmFactory p1_algo_factory,
     ::TankAlgorithmFactory p2_algo_factory)
 {
+    (void)map_name;
+    (void)name1;
+    (void)name2;
+
     // === 1. Init board/tanks from snapshot ===
     this->maxSteps = max_steps;
     initFromSatellite(map, map_width, map_height, num_shells);
@@ -100,7 +112,7 @@ GameResult GameManager_206825176_319089256::run(
 }
 
 
-size_t GameManager_206825176_319089256::runLoop(const std::string& outputFile, GameResult& out) {
+size_t MyGameManager_206825176_319089256::runLoop(const std::string& outputFile, GameResult& out) {
     // Prepare output status for all tanks in board order
     std::vector<TankOutputStatus> tankStatus;
     for (size_t i = 0; i < player1Tanks.size(); ++i) tankStatus.push_back({true, false, false, ""});
@@ -263,7 +275,7 @@ size_t GameManager_206825176_319089256::runLoop(const std::string& outputFile, G
     return out.rounds;
 }
 
-void GameManager_206825176_319089256::tick(const std::vector<ActionRequest>& actions1, const std::vector<ActionRequest>& actions2) {
+void MyGameManager_206825176_319089256::tick(const std::vector<ActionRequest>& actions1, const std::vector<ActionRequest>& actions2) {
     // Player 1
     for (size_t i = 0; i < player1Tanks.size(); ++i) {
         Tank& tank = player1Tanks[i];
@@ -369,7 +381,7 @@ void GameManager_206825176_319089256::tick(const std::vector<ActionRequest>& act
 }
 
 
-void GameManager_206825176_319089256::handleActionRequest(Tank& tank, ActionRequest& action) {
+void MyGameManager_206825176_319089256::handleActionRequest(Tank& tank, ActionRequest& action) {
     if (!tank.isAlive()) return;
 
     bool success = true;
@@ -440,7 +452,7 @@ void GameManager_206825176_319089256::handleActionRequest(Tank& tank, ActionRequ
     tank.tickCooldown();
 }
 
-void GameManager_206825176_319089256::moveShells() {
+void MyGameManager_206825176_319089256::moveShells() {
     for (Shell& shell : shells) {
         
         shell.advance(board);
@@ -448,7 +460,7 @@ void GameManager_206825176_319089256::moveShells() {
     }
 }
 // after a moveing part has moved (shell/tank) and no collisions - update the location on the borad
-void GameManager_206825176_319089256::updateBoard() {
+void MyGameManager_206825176_319089256::updateBoard() {
     // 1. Clear dynamic elements (TANK1, TANK2, SHELL) from the board
     for (int y = 0; y < board.getHeight(); ++y) {
         for (int x = 0; x < board.getWidth(); ++x) {
@@ -478,7 +490,7 @@ void GameManager_206825176_319089256::updateBoard() {
 
 }
 
-void GameManager_206825176_319089256::checkCollisions() {
+void MyGameManager_206825176_319089256::checkCollisions() {
     std::vector<size_t> shellsToRemove;
 
     // === 1. Shell collisions ===
@@ -583,18 +595,18 @@ void GameManager_206825176_319089256::checkCollisions() {
     }
 }
 
-void GameManager_206825176_319089256::recordAction(int playerId, int tankId, ActionRequest action, bool success) {
+void MyGameManager_206825176_319089256::recordAction(int playerId, int tankId, ActionRequest action, bool success) {
     std::string logEntry = "P" + std::to_string(playerId) + "-T" + std::to_string(tankId) +
                            ": " + std::string(to_string(action)) +
                            (success ? "" : " (BAD STEP)");
     log.push_back(logEntry);
 }
 
-std::string GameManager_206825176_319089256::getResultMessage() const {
+std::string MyGameManager_206825176_319089256::getResultMessage() const {
     return resultMessage;
 }
 
-void GameManager_206825176_319089256::printBoard() const {
+void MyGameManager_206825176_319089256::printBoard() const {
     auto boardLines = board.toString();
 
     for (const Shell& shell : shells) {
@@ -608,6 +620,3 @@ void GameManager_206825176_319089256::printBoard() const {
         std::cout << line << "\n";
     }
 }
-
-
-} // namespace GameManager_206825176_319089256

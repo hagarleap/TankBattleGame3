@@ -1,6 +1,6 @@
 CXX := g++
 CXXFLAGS := -fPIC -shared -Wall -Wextra -Wpedantic -Werror -std=gnu++20 -O2
-INC := -I../common -I../UserCommon
+INC := -I..
 
 # replace with your real GM sources
 SRC := GameManager_*.cpp

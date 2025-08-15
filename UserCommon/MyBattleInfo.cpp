@@ -1,4 +1,5 @@
 #include "MyBattleInfo.h"
+#include "common/SatelliteView.h"
 
 namespace UserCommon_206825176_319089256{
 
