@@ -1,6 +1,4 @@
-#ifndef SHELL_H
-#define SHELL_H
-
+#pragma once
 #include "Position.h"
 #include "Direction.h"
 #include "Board.h"
@@ -22,5 +20,3 @@ private:
     bool active;
 };
 }
-
-#endif // SHELL_H

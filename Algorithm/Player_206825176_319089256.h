@@ -1,12 +1,20 @@
 #pragma once
-#include "common/Player.h"
-#include "Direction.h"
+#include <functional>
 #include <vector>
 #include <utility>
 #include <unordered_map>
 #include <unordered_set>
 
+#include "UserCommon/Direction.h"
+
+class BattleInfo; // fwd decl
+class TankAlgorithm; // fwd decl
+class SatelliteView; // fwd decl
+
+#include "common/Player.h"
+
 namespace Algorithm_206825176_319089256 {
+using namespace UserCommon_206825176_319089256;
 
 struct pair_hash {
     template <class T1, class T2>
@@ -22,11 +30,11 @@ public:
     void updateTankWithBattleInfo(TankAlgorithm& tank, SatelliteView& satellite_view) override;
 
 protected:
+    int playerIndex;
     size_t boardWidth;
     size_t boardHeight;
     size_t maxSteps;
     size_t numShells;
-    int playerIndex;
 
     std::unordered_map<int, std::pair<int, int>> tankPositions;
     std::unordered_set<std::pair<int, int>, pair_hash> assignedEnemies;

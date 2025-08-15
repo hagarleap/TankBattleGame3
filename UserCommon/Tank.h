@@ -1,6 +1,4 @@
-#ifndef TANK_H
-#define TANK_H
-
+#pragma once
 #include "Position.h"
 #include "Direction.h"
 #include "common/ActionRequest.h"
@@ -66,4 +64,3 @@ bool justMovedBackward = false;
 };
 }
 
-#endif // TANK_H

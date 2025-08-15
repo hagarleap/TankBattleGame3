@@ -1,6 +1,4 @@
-#ifndef BOARD_H
-#define BOARD_H
-
+#pragma once
 #include "Tile.h"
 #include <vector>
 #include <string>
@@ -36,5 +34,3 @@ private:
     void initEmpty();
 };
 }
-
-#endif // BOARD_H

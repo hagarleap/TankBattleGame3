@@ -1,6 +1,4 @@
-#ifndef TILETYPE_H
-#define TILETYPE_H
-
+#pragma once
 namespace UserCommon_206825176_319089256{
 
 enum class TileType {
@@ -14,5 +12,3 @@ enum class TileType {
     // Spawn2  // Initial position of player 2's tank
 };
 }
-
-#endif // TILETYPE_H

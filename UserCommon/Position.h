@@ -1,5 +1,4 @@
-#ifndef POSITION_H
-#define POSITION_H
+#pragma once
 #include "Direction.h"
 
 namespace UserCommon_206825176_319089256{
@@ -18,4 +17,4 @@ public:
     
 };
 }
-#endif // POSITION_H
+

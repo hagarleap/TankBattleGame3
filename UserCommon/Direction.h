@@ -1,6 +1,4 @@
-#ifndef DIRECTION_H
-#define DIRECTION_H
-
+#pragma once
 namespace UserCommon_206825176_319089256{
 enum class Direction {
     U,  // Up
@@ -25,4 +23,3 @@ int dx(Direction dir);
 int dy(Direction dir);
 }
 
-#endif // DIRECTION_H

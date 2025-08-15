@@ -1,11 +1,11 @@
 #pragma once
-
-#include "common/BattleInfo.h"
-#include "common/SatelliteView.h"
-#include "common/ActionRequest.h"
-#include <queue>
+#include <cstddef>    // size_t
 #include <optional>
 #include <utility>
+#include "common/BattleInfo.h"  
+
+class SatelliteView;
+
 
 namespace UserCommon_206825176_319089256{
 class MyBattleInfo : public BattleInfo {

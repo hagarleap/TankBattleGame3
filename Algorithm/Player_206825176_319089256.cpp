@@ -1,11 +1,16 @@
-#include "Player_206825176_319089256.h"
-#include "MyBattleInfo.h"
-#include "GameSatelliteView.h"
-#include "TankAlgorithm_206825176_319089256.h"
-#include "common/PlayerRegistration.h"
 #include <cmath>
 #include <iostream>
 #include <memory>
+#include <cstddef>
+#include <memory>
+#include <functional>
+
+
+#include "Player_206825176_319089256.h"
+#include "UserCommon/GameSatelliteView.h"  
+#include "UserCommon/MyBattleInfo.h"    
+#include "TankAlgorithm_206825176_319089256.h"
+#include "common/PlayerRegistration.h"
 
 using namespace Algorithm_206825176_319089256;
 REGISTER_PLAYER(Player_206825176_319089256);
